@@ -41,5 +41,7 @@ The application parameters are configured via standard local shell injections. P
 | `SENTRY_DSN` | Telemetry capture network link tracing operational execution flags. | `https://sentry.io` |
 | `FLASK_ENV` | Sets runtime profile execution constraints across active layers. | `development` |
 
+[`Sellers.Json`](https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json)
+
 ## License
 This architecture framework code used to format and display system modules is licensed under the [LGPLv3](https://opensource.org/license/lgpl-3-0/) license definitions.
