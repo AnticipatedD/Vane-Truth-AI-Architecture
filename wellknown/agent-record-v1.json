@@ -1,0 +1,26 @@
+{
+  "$schema": "https://wellknown.network/schemas/agent-record-v1.json",
+  "id": "ag_v3bzkm6gafcr", "handle": "mcp-postgres-server", "kind": "mcp_server",
+  "declared": {              // what sources said, attributed per field
+    "name", "summary", "description", "publisher", "homepage", "repository",
+    "version", "license", "protocols", "tags", "pricing",
+    "endpoints": [{ "url", "type", "auth", "probeable" }],
+    "skills", "tools", "extra",
+    "attribution": { "summary": "npm", "repository": "npm", … }
+  },
+  "derived": {               // Wellknown's mapping, with confidence
+    "capabilities": [{ "slug": "data.database", "confidence": 1, "provenance": "declared" }],
+    "categories": ["data"]
+  },
+  "observed": {              // what Wellknown measured
+    "status": "live" | "recently_observed" | "unavailable" | "unknown",
+    "statusReason", "lastOkAt", "lastProbedAt", "statusComputedAt",
+    "reliability30d": { "probes", "successRate", "p50Ms" } | null,
+    "latestObservations": [{ "at", "kind", "ok", "httpStatus", "latencyMs", "error", "detail" }],
+    "tools": [{ "name", "description" }] | null,   // from an MCP tools/list handshake
+    "package": { "registry", "name", "latestVersion", "publishedAt", "weeklyDownloads", "observedAt" } | null
+  },
+  "verification": { "claimed": false, "claimedAt": null, "proofs": [] },
+  "provenance": { "sources": [{ "source", "key", "url", "firstSeenAt", "fetchedAt" }] },
+  "firstSeenAt", "updatedAt"
+}
