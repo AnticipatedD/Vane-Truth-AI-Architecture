@@ -1,17 +1,25 @@
-# Packages
-from sentry_sdk.integrations.flask import FlaskIntegration
-# ... [keep your existing imports here]
+import logging
 
-# Local
-from webapp.sentry_config import sentry_before_send
-# ... [keep the rest of your local imports here]
+import sentry_sdk
+from canonicalwebteam.flask_base.env import get_flask_env
+from flask import Flask
+from sentry_sdk.integrations.flask import FlaskIntegration
+
+import webapp.sentry_config as sentry_config
+
+sentry_before_send = sentry_config.sentry_before_send
+random = sentry_config.random
 
 logger = logging.getLogger(__name__)
+app = Flask(__name__)
 
-# [Keep all your existing configuration down to the sentry declaration block]
-
-# Sentry setup
 sentry_dsn = get_flask_env("SENTRY_DSN")
 environment = get_flask_env("FLASK_ENV", "production")
 
-# Note: sentry_before_send is now cleanly imported from webapp.sentry_config
+if sentry_dsn:
+    sentry_sdk.init(
+        dsn=sentry_dsn,
+        environment=environment,
+        integrations=[FlaskIntegration()],
+        before_send=sentry_before_send,
+    )
