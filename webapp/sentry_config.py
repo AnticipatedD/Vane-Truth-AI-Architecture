@@ -3,10 +3,12 @@
 # SPDX-License-Identifier: MIT
 
 import random
+
 import requests
 from werkzeug.exceptions import HTTPException
-from requests.exceptions import ConnectionError, HTTPError, RetryError
+from requests.exceptions import ConnectionError, RetryError
 from urllib3.exceptions import MaxRetryError
+
 
 def sentry_before_send(event, hint):
     """
@@ -15,20 +17,20 @@ def sentry_before_send(event, hint):
     """
     if "exc_info" in hint:
         _, exc_value, _ = hint["exc_info"]
-        
-        # Check if the exception is an HTTPException (which includes 4xx errors)
+
+        # HTTPException may represent a 4xx client response.
         if (
             isinstance(exc_value, HTTPException)
             and 400 <= exc_value.code < 500
         ):
             return None
-            
+
         # Also filter requests.exceptions.HTTPError for 4xx upstream responses
         if isinstance(exc_value, requests.exceptions.HTTPError):
             response = getattr(exc_value, "response", None)
             if response is not None and 400 <= response.status_code < 500:
                 return None
-                
+
         # Sample 5% of transient upstream connection failures
         if isinstance(exc_value, (MaxRetryError, RetryError, ConnectionError)):
             error_msg = str(exc_value)

@@ -7,7 +7,7 @@ on:
 
 jobs:
   analyze:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       security-events: write
     steps:
@@ -17,5 +17,5 @@ jobs:
       - name: Send message on failure
         env:
           BOT_URL: ${{ secrets.BOT_URL }}
-        if: failure()
-        run: curl -X POST -F "workflow=${GITHUB_WORKFLOW}" -F "repo_name=${GITHUB_REPOSITORY}" -F "action_id=${GITHUB_RUN_ID}" $BOT_URL?room=web-alerts
+        if: ${{ failure() && env.BOT_URL != '' }}
+        run: curl --fail-with-body --request POST --form "workflow=${GITHUB_WORKFLOW}" --form "repo_name=${GITHUB_REPOSITORY}" --form "action_id=${GITHUB_RUN_ID}" "${BOT_URL}?room=web-alerts"
