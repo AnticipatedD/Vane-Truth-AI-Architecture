@@ -1,13 +1,17 @@
 # Vane-Truth AI Architecture
 
-## Overview
-A production-ready Flask and React monorepo architecture engineered for high-throughput data processing, model interface boundaries, and web system orchestration. The application leverages modular blueprint routing structures and implements decoupled error analytics layers to ensure maximum uptime and system performance tracking under runtime environments.
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/anticipatedd/vane-truth-ai-architecture?utm_source=readme&utm_medium=badge)
 
-## Architecture Overview
 The platform decouples routing frameworks, environmental configurations, and third-party observability components into clean, single-responsibility modules:
 * **`webapp/app.py`**: The primary application bootstrap initialization file handling server instance creation and blueprint mapping profiles.
 * **`webapp/sentry_config.py`**: Centralized, non-intrusive exception tracking module providing precise 4xx filter gates and transaction sampling strategies.
 * **`webapp/application.py`**: Business logic orchestration hub controlling career frameworks and pipeline operations.
+
+
+# Overview
+
+A production-ready Flask and React monorepo architecture engineered for high-throughput data processing, model interface boundaries, and web system orchestration. The application leverages modular blueprint routing structures and implements decoupled error analytics layers to ensure maximum uptime and system performance tracking under runtime environments.
+
 
 ## Development
 
