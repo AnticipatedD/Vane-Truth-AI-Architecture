@@ -15,9 +15,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Node.js Environment
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'yarn'
 
       - name: Install Frontend Dependencies
@@ -35,7 +35,7 @@ jobs:
     needs: [lint-and-typecheck]
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python Environment
         uses: actions/setup-python@v5
@@ -61,4 +61,4 @@ jobs:
           fi
 
       - name: Run Pytest Suite with Coverage Gate
-        run: pytest --cov=webapp --cov-report=term-missing --cov-fail-under=50
+        run: pytest --cov=webapp --cov-report=term-missing --cov-fail-under=60
