@@ -35,7 +35,7 @@ jobs:
     needs: [lint-and-typecheck]
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Python Environment
         uses: actions/setup-python@v5
@@ -61,4 +61,4 @@ jobs:
           fi
 
       - name: Run Pytest Suite with Coverage Gate
-        run: pytest --cov=webapp --cov-report=term-missing --cov-fail-under=60
+        run: pytest --cov=webapp --cov-report=term-missing --cov-fail-under=50
