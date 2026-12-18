@@ -2,6 +2,8 @@
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/anticipatedd/vane-truth-ai-architecture?utm_source=readme&utm_medium=badge)
 
+[![Architecture diagram of anticipatedd/vane-truth-ai-architecture](https://gitdiagram.com/anticipatedd/vane-truth-ai-architecture/diagram.png)](https://gitdiagram.com/anticipatedd/vane-truth-ai-architecture?utm_source=readme&utm_medium=picture)
+
 The platform decouples routing frameworks, environmental configurations, and third-party observability components into clean, single-responsibility modules:
 * **`webapp/app.py`**: The primary application bootstrap initialization file handling server instance creation and blueprint mapping profiles.
 * **`webapp/sentry_config.py`**: Centralized, non-intrusive exception tracking module providing precise 4xx filter gates and transaction sampling strategies.
