@@ -50,7 +50,7 @@ jobs:
           else
             pip install -r requirements.txt
           fi
-          pip install pytest pytest-cov
+          pip install pytest pytest-cov pip-audit
 
       - name: Dependency Security Audit
         run: |
