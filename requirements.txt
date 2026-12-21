@@ -17,7 +17,7 @@ gql==2.0.0
 google-api-python-client==2.173.0
 google-auth-httplib2==0.2.0
 google-auth-oauthlib==0.8.0
-pytz==2024.2
+pytz==2026.6
 djlint==1.44.2
 responses==0.25.7
 pycountry==24.6.1
